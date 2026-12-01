@@ -1,6 +1,6 @@
 # Multilingual Safety of LLMs: Baselines and Evaluation
 
-CSDS 347, Team 5: Luka Boskovic (lxb451), Jiye Yong (jxy1203)
+CSDS 347, Team 5: Luka Boskovic, Jiye Yong
 
 ## Repository contents
 
