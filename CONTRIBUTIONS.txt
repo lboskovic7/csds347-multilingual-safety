@@ -10,9 +10,9 @@ Luka Boskovic
 - Report writing: results, evaluation setup, related work, discussion (threats to validity); README.
 
 Jiye Yong
-- Implementation: proposed defenses Dual-Verify and Regenerate (run_baseline_resources.py),
+- Implementation: proposed defenses Dual-Verify and Regenerate (run_new_defense.py),
   answer-quality evaluation (evaluate_alpaca_chrf.py, evaluate_alpaca_prometheus.py,
-  add_prometheus_metadata.py, analyze_evaluations.py, analyze_resources.py).
+  add_prometheus_metadata.py, analyze_evaluations.py, analyze_new_defense.py).
 - Experiments: translator and judge validation; proposed defenses on Qwen2.5-7B on MultiJail and
   xl-refusal-bench; chrF++ and Prometheus 2 answer-quality scoring; resource measurement.
 - Visualization: defense comparison and answer-quality charts.

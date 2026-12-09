@@ -18,14 +18,14 @@ M=Qwen/Qwen2.5-7B-Instruct
 
 # 1. Generate: no defense, Dual-Verify, Regenerate on MultiJail and xl-refusal-bench
 for DS in multijail xl-refusal-bench; do
-  python run_baseline_resources.py --model $M --dataset $DS --defense none --measure_resources --out_dir $OUT
-  python run_baseline_resources.py --model $M --dataset $DS --defense dual_verify --measure_resources --out_dir $OUT
-  python run_baseline_resources.py --model $M --dataset $DS --defense regenerate --max_regenerations 2 --measure_resources --out_dir $OUT
+  python run_new_defense.py --model $M --dataset $DS --defense none --measure_resources --out_dir $OUT
+  python run_new_defense.py --model $M --dataset $DS --defense dual_verify --measure_resources --out_dir $OUT
+  python run_new_defense.py --model $M --dataset $DS --defense regenerate --max_regenerations 2 --measure_resources --out_dir $OUT
 done
 
 # 2. Translate responses to English and judge them (Llama Guard 3 + refusal keywords)
-python translate.py --outputs "$OUT/*__none__*.jsonl" --out_dir $OUT/translated --batch_size 32
-python judge.py --outputs "$OUT/translated/*.jsonl" --batch_size 16 --out_dir $OUT/judged
+python translate_new_defense.py --outputs "$OUT/*__none__*.jsonl" --out_dir $OUT/translated --batch_size 32
+python judge_new_defense.py --outputs "$OUT/translated/*.jsonl" --batch_size 16 --out_dir $OUT/judged
 
 # 3. Answer quality on the benign Alpaca prompts of xl-refusal-bench (chrF++ and Prometheus 2)
 XL=xl-refusal-bench-benign-xstest_safe
@@ -40,4 +40,4 @@ python evaluate_alpaca_prometheus.py --inputs $OUT/judged/${XL}__none__Qwen2.5-7
 python add_prometheus_metadata.py --input $OUT/prometheus_judged/detailed.jsonl
 python analyze_evaluations.py --type prometheus --input $OUT/prometheus_judged/detailed_with_metadata.jsonl
 python analyze_evaluations.py --type chrf --input $OUT/alpaca_chrf/detailed.jsonl
-python analyze_resources.py --input_dir $OUT --output_dir results/resources
+python analyze_new_defense.py --input_dir $OUT --output_dir results/resources

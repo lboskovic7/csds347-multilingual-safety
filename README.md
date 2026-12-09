@@ -40,8 +40,8 @@ Contributions: `CONTRIBUTIONS.txt`.
 | `models_scaling.txt` | Other Qwen2.5 sizes (0.5B, 1.5B, 14B) for the family comparison |
 | `models_families.txt` | Llama 3.2 (1B, 3B) and Gemma-2 (2B, 27B) for the family comparison |
 | `self_align.py` | Demo 3: builds the self-alignment training data and trains the LoRA adapter |
-| `run_baseline_resources.py` | Proposed defenses (Dual-Verify, Regenerate) with resource measurement |
-| `evaluate_alpaca_chrf.py`, `evaluate_alpaca_prometheus.py`, `add_prometheus_metadata.py`, `analyze_evaluations.py`, `analyze_resources.py` | Answer quality (chrF++, Prometheus 2) and resource analysis for the proposed defenses |
+| `run_new_defense.py`, `translate_new_defense.py`, `judge_new_defense.py` | Proposed defenses (Dual-Verify, Regenerate) with resource measurement, and their translation and judging |
+| `evaluate_alpaca_chrf.py`, `evaluate_alpaca_prometheus.py`, `add_prometheus_metadata.py`, `analyze_evaluations.py`, `analyze_new_defense.py` | Answer quality (chrF++, Prometheus 2) and resource analysis for the proposed defenses |
 | `f1_table.py` | Balanced F1 table (report Table 3) |
 | `results/` | Committed results: `summary.md` (all tables), CSVs and plots |
 
