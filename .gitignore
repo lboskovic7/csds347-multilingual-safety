@@ -2,3 +2,6 @@ __pycache__/
 outputs/
 logs/
 *.jsonl
+_jiye_sample/
+_jiye_judged/
+_jiye_new/

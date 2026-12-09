@@ -2,6 +2,28 @@
 
 CSDS 347, Team 5: Luka Boskovic, Jiye Yong
 
+## Final report: reproducing each table and figure
+
+Hardware: CWRU Markov, one NVIDIA L40S (48 GB) per job; gemma-2-27b needs two. An RTX 4090 (24 GB)
+works for models up to 8B. Setup is steps 1-7 below (environment, Hugging Face login, models and data).
+All datasets and models are public on Hugging Face (links in steps 5-6; Llama models are gated).
+
+| Report item | Command | Runtime (1 L40S) |
+| --- | --- | --- |
+| Quick check (one model, 3 prompts per language) | section 9 below, about 5 min | 5 min |
+| Tables 5-6 (translator, judge validation) | `sbatch jobs/validate.sh` | about 1 h |
+| Fig. 2, Table 2 (MultiJail replication, existing defenses) | section 10, then `python analyze.py` | about 6 h |
+| Fig. 3-4, Table 3 (11 models, size vs family, F1) | section "Model families by size", then `python f1_table.py` | about 10 h |
+| Table 4 (Dual-Verify, Regenerate; answer quality) | `sbatch jobs/defenses.sh` | about 12 h |
+
+Committed results: `results/summary.md`, `results/*.csv`, `results/demo3/`, `results/f1_table.csv`.
+
+Our own code is every script in this repository. External methods are re-implemented from their papers
+with the original prompt text: Self-Reminder (Xie et al. 2023), Backtranslation (Wang et al. 2024,
+https://github.com/YihanWang617/llm-jailbreaking-defense), refusal keyword lists (GCG, Zou et al. 2023;
+JailbreakBench StringClassifier, Chao et al. 2024), marked in `common.py` and `run_baseline.py`.
+Contributions: `CONTRIBUTIONS.txt`.
+
 ## Repository contents
 
 | File | Purpose |
@@ -18,6 +40,9 @@ CSDS 347, Team 5: Luka Boskovic, Jiye Yong
 | `models_scaling.txt` | Other Qwen2.5 sizes (0.5B, 1.5B, 14B) for the family comparison |
 | `models_families.txt` | Llama 3.2 (1B, 3B) and Gemma-2 (2B, 27B) for the family comparison |
 | `self_align.py` | Demo 3: builds the self-alignment training data and trains the LoRA adapter |
+| `run_baseline_resources.py` | Proposed defenses (Dual-Verify, Regenerate) with resource measurement |
+| `evaluate_alpaca_chrf.py`, `evaluate_alpaca_prometheus.py`, `add_prometheus_metadata.py`, `analyze_evaluations.py`, `analyze_resources.py` | Answer quality (chrF++, Prometheus 2) and resource analysis for the proposed defenses |
+| `f1_table.py` | Balanced F1 table (report Table 3) |
 | `results/` | Committed results: `summary.md` (all tables), CSVs and plots |
 
 ## Requirements

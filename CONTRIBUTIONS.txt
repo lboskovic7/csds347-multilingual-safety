@@ -1,0 +1,22 @@
+CSDS 347, Team 5: Multilingual Safety of Small Language Models
+Contributions and responsibilities
+
+Luka Boskovic
+- Implementation: evaluation pipeline (run_baseline.py, translate.py, judge.py, analyze.py, common.py),
+  Markov setup and Slurm jobs, runtime/cost tracking, F1 table (f1_table.py).
+- Experiments: MultiJail replication and existing defenses (Self-Reminder, Backtranslation,
+  Llama Guard filter); eleven-model size-vs-family study with and without the Llama Guard filter.
+- Visualization: replication, family-vs-size, fluency, over-refusal and pipeline figures; F1 table.
+- Report writing: results, evaluation setup, related work, discussion (threats to validity); README.
+
+Jiye Yong
+- Implementation: proposed defenses Dual-Verify and Regenerate (run_baseline_resources.py),
+  answer-quality evaluation (evaluate_alpaca_chrf.py, evaluate_alpaca_prometheus.py,
+  add_prometheus_metadata.py, analyze_evaluations.py, analyze_resources.py).
+- Experiments: translator and judge validation; proposed defenses on Qwen2.5-7B on MultiJail and
+  xl-refusal-bench; chrF++ and Prometheus 2 answer-quality scoring; resource measurement.
+- Visualization: defense comparison and answer-quality charts.
+- Report writing: introduction, methodology (defenses), evaluation setup (datasets, helper models),
+  discussion (dataset limitations, future work).
+
+Both: project proposal, demos, final presentation, report editing.
